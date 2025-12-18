@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <style>
+        .custom-carousel {
+            width: 1200px;
+            height: 50vh;
+            margin: auto;
+        }
+
+        .custom-carousel .carousel-inner,
+        .custom-carousel .carousel-item,
+        .custom-carousel img {
+            height: 70%;
+        }
+
+        .custom-carousel img {
+            object-fit: cover;
+        }
+ 
+        @media (max-width : 1200px)
+        {
+            .custom-carousel{
+                width: 100%;
+                height: 50vh;
+            }
+        }  
+
+        @media (max-width:1200px) {
+            .custom-carousel{
+                width: 100%;
+                height: 30vh;
+            }
+        }
+
+        
+    </style>
+</head>
+
+<body>
+    <!--Nav bar-->
+    <header>
+        <nav class="navbar navbar-dark bg-dark navbar-expand-lg">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">Task Manager</a>
+
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar_toggler">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse" id="navbar_toggler">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link active" href="#">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Tasks</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Reports</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+
+        <nav class="m-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+                <li class="breadcrumb-item active">Tasks</li>
+            </ol>
+        </nav>
+
+
+    </header>
+    <!---------Main  --------->
+
+
+    <main>
+        <div class="container">
+            <!------Button -->
+            <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#addTask">Add
+                Task</button>
+
+            <!--Cards-->
+            <div class="card m-3">
+                <div class="card-header">
+                    Task List
+                </div>
+
+                <div class="card-body">
+                    <ul class="list-group">
+                        <li class="list-group-item active d-flex justify-content-between aling-items-center">Task 1
+                            <span class="badge bg-success rounded-pill">New</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between aling-items-center">Task 2 <span
+                                class="badge bg-warning rounded-pill">In-Progress</span></li>
+                        <li class="list-group-item d-flex justify-content-between  aling-items-center">Task 3 <span
+                                class="badge bg-danger rounded-pill aling-items-center">Not-completed</span></li>
+                    </ul>
+                </div>
+
+
+                <div class="modal fade" id="addTask">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Add Task</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form action="">
+                                    <div>
+                                        <label for="" class="form-label">Task Name</label>
+                                        <input type="text" name="" placeholder="Enter Task Name" class="form-control">
+                                    </div>
+                                    <div>
+                                        <label for="" class="form-label">Task Description</label>
+                                        <textarea name="" id="" class="form-control"
+                                            placeholder="Task-Description"></textarea>
+                                    </div>
+                                    <div>
+                                        <label for="" class="form-label">Task Status</label>
+                                        <select name="" id="" class="form-select">
+                                            <option value="" selected>New</option>
+                                            <option value="">In progress</option>
+                                            <option value="">Completed</option>
+                                            <option value="">Not Completed</option>
+                                        </select>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-outline-primary m-2" id="saveTask">Save
+                                            Task</button>
+                                        <button type="button" class="btn btn-outline-primary"
+                                            data-bs-dismiss="modal">Close</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!----Drop Down-->
+            <div class="dropdown">
+                <button class="btn btn-outline-primary dropdown-toggle" type="button"
+                    data-bs-toggle="dropdown">Actions</button>
+                <ul id="drptsk" class="dropdown-menu">
+                    <li><a href="#" class="dropdown-item">Edit Task</a></li>
+                    <li><a href="#" class="dropdown-item">Delete Task</a></li>
+                    <li><a href="#" class="dropdown-item">Mark as completed</a></li>
+                </ul>
+            </div>
+
+            <!--Nav & Tabs-->
+            <ul class="nav nav-tabs m-3">
+                <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#AllTask"
+                        type="button">All Task</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="tab"
+                        data-bs-target="#CompletedTask">Completed Tasks</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#PendingTask">Pending
+                        Tasks</button></li>
+            </ul>
+            <div class="tab-content">
+                <div class="tab-pane active fade show" id="AllTask">
+                    <p>All the tasks will be displayed here</p>
+                </div>
+                <div class="tab-pane fade" id="CompletedTask">
+                    <p>All the Completed tasks will be displayed here</p>
+                </div>
+                <div class="tab-pane fade" id="PendingTask">
+                    <p>All the Pending tasks will be displayed here</p>
+                </div>
+            </div>
+
+        <d iv id="myCarousel" class="carousel slide custom-carousel" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button data-bs-target="#myCarousel" data-bs-slide-to="0" class="active"></button>
+            <button data-bs-target="#myCarousel" data-bs-slide-to="1"></button>
+            <button data-bs-target="#myCarousel" data-bs-slide-to="2"></button>
+        </div>
+
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <img src="../image/biryani.webp" class="d-block w-100">
+            </div>
+            <div class="carousel-item">
+                <img src="../image/biryani.webp" class="d-block w-100">
+            </div>
+            <div class="carousel-item">
+                <img src="../image/biryani.webp" class="d-block w-100">
+            </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button"
+            data-bs-target="#myCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button"
+            data-bs-target="#myCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+
+    </div>
+
+
+            <!-------Tool_Tip-------->
+            <button type="button" class="btn btn-outline-primary" data-bs-toggle="tooltip"
+                title="Press to go to Document page">Go to Documents</button>
+
+
+            <!---PopOvers-->
+
+            <button type="button" class="btn btn-outline-primary m-3" data-bs-toggle="popover"
+                data-bs-title="Task Update"
+                data-bs-content="This menu will save all current changes in the task at one time. This takes some time for processing">
+                Show popOver
+            </button>
+
+
+            <!------Pagination-->
+            <nav class="m-4">
+                <ul class="pagination justify-content-end">
+                    <li class="page-item active"><a class="page-link" href="#">Previous</a></li>
+                    <li class="page-item"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item disabled"><a class="page-link" href="#">Next</a></li>
+                </ul>
+            </nav>
+
+            <!---Toast-->
+
+            <div class="toast-container position-fixed bottom-0  end-0 p-3">
+                <div class="toast" id="toasttarget">
+                    <div class="toast-header">
+                        <strong class="me-auto fw-bold">Great</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+                    </div>
+                    <div class="toast-body">
+                        Your Task saved successfully
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+    <script>
+        var popoverTriggerList = [].slice.call(
+            document.querySelectorAll('[data-bs-toggle="popover"]')
+        );
+
+        popoverTriggerList.map(function (popoverTriggerEl) {
+            return new bootstrap.Popover(popoverTriggerEl);
+        });
+
+        const saveBtn = document.getElementById("saveTask");
+        const toastEl = document.getElementById("toasttarget");
+
+        saveBtn.addEventListener("click", () => {
+            const toast = new bootstrap.Toast(toastEl);
+            toast.show();
+        });
+    </script>
+
+</body>
+
+</html>
